@@ -1,0 +1,22 @@
+# Real bank statements and hand labels never enter git
+data/private/
+*.real.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Env
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Model artefacts
+models/*.joblib
