@@ -1,0 +1,488 @@
+[
+  {
+    "split": "random",
+    "n_train": 3735,
+    "n_test": 933,
+    "models": {
+      "rules": {
+        "accuracy": 0.9507,
+        "macro_f1": 0.9265,
+        "ms_per_1k": 5.9,
+        "usd_per_1k": 0
+      },
+      "tfidf_lr": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "ms_per_1k": 67.8,
+        "usd_per_1k": 0,
+        "fit_s": 0.92
+      },
+      "embed_lr": {
+        "accuracy": 0.9914,
+        "macro_f1": 0.9889,
+        "ms_per_1k": 14.5,
+        "usd_per_1k": 0,
+        "fit_s": 0.24
+      },
+      "llm_zero_shot": {
+        "accuracy": 0.7792,
+        "macro_f1": 0.748,
+        "ms_per_1k": 137835.2,
+        "usd_per_1k": 0,
+        "backend": "ollama:qwen2.5:3b",
+        "avg_input_tokens": 231.8
+      },
+      "hybrid": {
+        "accuracy": 0.9871,
+        "macro_f1": 0.9757,
+        "model": "tfidf_lr",
+        "threshold": 0.3,
+        "routing": {
+          "rules": 0.9582,
+          "model": 0.0418,
+          "llm": 0.0
+        },
+        "ms_per_1k": 67.8
+      }
+    },
+    "hybrid_sweep": [
+      {
+        "threshold": 0.3,
+        "llm_share": 0.0,
+        "accuracy": 0.9871,
+        "macro_f1": 0.9757
+      },
+      {
+        "threshold": 0.4,
+        "llm_share": 0.0,
+        "accuracy": 0.9871,
+        "macro_f1": 0.9757
+      },
+      {
+        "threshold": 0.5,
+        "llm_share": 0.0,
+        "accuracy": 0.9871,
+        "macro_f1": 0.9757
+      },
+      {
+        "threshold": 0.6,
+        "llm_share": 0.0,
+        "accuracy": 0.9871,
+        "macro_f1": 0.9757
+      },
+      {
+        "threshold": 0.7,
+        "llm_share": 0.0011,
+        "accuracy": 0.9861,
+        "macro_f1": 0.9738
+      },
+      {
+        "threshold": 0.8,
+        "llm_share": 0.0011,
+        "accuracy": 0.9861,
+        "macro_f1": 0.9738
+      },
+      {
+        "threshold": 0.9,
+        "llm_share": 0.0011,
+        "accuracy": 0.9861,
+        "macro_f1": 0.9738
+      },
+      {
+        "threshold": 0.95,
+        "llm_share": 0.0011,
+        "accuracy": 0.9861,
+        "macro_f1": 0.9738
+      }
+    ],
+    "claude_haiku_est_usd_per_1k": 0.027,
+    "confusion_hybrid": [
+      [
+        170,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        129,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        105,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        81,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        28,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        110,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        53,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        32
+      ]
+    ]
+  },
+  {
+    "split": "unseen_merchant",
+    "n_train": 3591,
+    "n_test": 1077,
+    "models": {
+      "rules": {
+        "accuracy": 0.8914,
+        "macro_f1": 0.8746,
+        "ms_per_1k": 7.6,
+        "usd_per_1k": 0
+      },
+      "tfidf_lr": {
+        "accuracy": 0.2108,
+        "macro_f1": 0.2212,
+        "ms_per_1k": 79.8,
+        "usd_per_1k": 0,
+        "fit_s": 0.98
+      },
+      "embed_lr": {
+        "accuracy": 0.3036,
+        "macro_f1": 0.2781,
+        "ms_per_1k": 18.6,
+        "usd_per_1k": 0,
+        "fit_s": 1.46
+      },
+      "llm_zero_shot": {
+        "accuracy": 0.6212,
+        "macro_f1": 0.6209,
+        "ms_per_1k": 138680.7,
+        "usd_per_1k": 0,
+        "backend": "ollama:qwen2.5:3b",
+        "avg_input_tokens": 231.4
+      },
+      "hybrid": {
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258,
+        "model": "tfidf_lr",
+        "threshold": 0.95,
+        "routing": {
+          "rules": 0.8988,
+          "model": 0.0,
+          "llm": 0.1012
+        },
+        "ms_per_1k": 14114.3
+      }
+    },
+    "hybrid_sweep": [
+      {
+        "threshold": 0.3,
+        "llm_share": 0.0446,
+        "accuracy": 0.8914,
+        "macro_f1": 0.8787
+      },
+      {
+        "threshold": 0.4,
+        "llm_share": 0.0817,
+        "accuracy": 0.9229,
+        "macro_f1": 0.9093
+      },
+      {
+        "threshold": 0.5,
+        "llm_share": 0.1012,
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258
+      },
+      {
+        "threshold": 0.6,
+        "llm_share": 0.1012,
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258
+      },
+      {
+        "threshold": 0.7,
+        "llm_share": 0.1012,
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258
+      },
+      {
+        "threshold": 0.8,
+        "llm_share": 0.1012,
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258
+      },
+      {
+        "threshold": 0.9,
+        "llm_share": 0.1012,
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258
+      },
+      {
+        "threshold": 0.95,
+        "llm_share": 0.1012,
+        "accuracy": 0.9424,
+        "macro_f1": 0.9258
+      }
+    ],
+    "claude_haiku_est_usd_per_1k": 0.027,
+    "confusion_hybrid": [
+      [
+        222,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        46,
+        38,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        129,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        108,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        115,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        72,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        113,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90
+      ]
+    ]
+  }
+]

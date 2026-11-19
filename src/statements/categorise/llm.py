@@ -19,6 +19,11 @@ import pandas as pd
 
 from statements import CATEGORIES
 
+ANSWER_SCHEMA = {
+    "type": "object",
+    "properties": {"category": {"type": "string", "enum": CATEGORIES}},
+    "required": ["category"],
+}
 HAIKU_MODEL = "claude-haiku-5-5"
 HAIKU_PRICE_PER_MTOK = (0.10, 0.50)  # input, output USD (Anthropic pricing, Nov 2026)
 
@@ -67,7 +72,7 @@ class OllamaBackend:
     name = "ollama"
 
     def __init__(self, model: str | None = None, url: str | None = None) -> None:
-        self.model = model or os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
+        self.model = model or os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
         self.url = (url or os.getenv("OLLAMA_URL", "http://localhost:11434")) + "/api/chat"
         self.client = httpx.Client(timeout=300)
 
@@ -77,7 +82,7 @@ class OllamaBackend:
             json={
                 "model": self.model,
                 "stream": False,
-                "format": "json",
+                "format": ANSWER_SCHEMA,  # constrained decoding: must be a valid category
                 "keep_alive": "30m",
                 "options": {"temperature": 0},
                 "messages": [

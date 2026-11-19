@@ -46,8 +46,13 @@ def pick_threshold(conf: np.ndarray, correct: np.ndarray) -> float:
     return THRESHOLDS[-1]
 
 
-def run_split(name: str, train: pd.DataFrame, test: pd.DataFrame, use_llm: bool, llm=None) -> dict:
-    fit_df, val_df = split_random(train, test_frac=0.15, seed=1)
+def run_split(
+    name: str, train: pd.DataFrame, test: pd.DataFrame, use_llm: bool, llm=None, val_split=None
+) -> dict:
+    # validation mirrors the test split, so the hybrid threshold is tuned on the same kind of
+    # rows it will meet (seen merchants vs new merchants); never on the test set
+    val_split = val_split or (lambda d: split_random(d, test_frac=0.15, seed=1))
+    fit_df, val_df = val_split(train)
     y_test = test.category.tolist()
     res: dict = {"split": name, "n_train": len(train), "n_test": len(test), "models": {}}
     per_1k = lambda s: round(1000 * s / len(test) * 1000, 1)  # noqa: E731  ms per 1k rows
@@ -56,10 +61,13 @@ def run_split(name: str, train: pd.DataFrame, test: pd.DataFrame, use_llm: bool,
     (r_lab, _), dt = _timed(rules.predict_with_conf, test)
     res["models"]["rules"] = scores(y_test, r_lab) | {"ms_per_1k": per_1k(dt), "usd_per_1k": 0}
 
-    fitted, val_f1 = {}, {}
+    fitted, val_f1, val_pred = {}, {}, {}
     for cls in (TfidfCategoriser, EmbeddingCategoriser):
-        m = cls()
-        _, fit_s = _timed(m.fit, fit_df, fit_df.category)
+        m = cls().fit(fit_df, fit_df.category)  # fit without validation rows to tune on them
+        v_lab, v_conf = m.predict_with_conf(val_df)
+        val_f1[m.name] = f1_score(val_df.category, v_lab, average="macro")
+        val_pred[m.name] = (v_lab, v_conf)
+        _, fit_s = _timed(m.fit, train, train.category)  # refit on all training rows
         (lab, conf), dt = _timed(m.predict_with_conf, test)
         res["models"][m.name] = scores(y_test, lab) | {
             "ms_per_1k": per_1k(dt),
@@ -67,7 +75,6 @@ def run_split(name: str, train: pd.DataFrame, test: pd.DataFrame, use_llm: bool,
             "fit_s": round(fit_s, 2),
         }
         fitted[m.name] = (m, lab, conf)
-        val_f1[m.name] = f1_score(val_df.category, m.predict(val_df), average="macro")
 
     llm_lab = None
     if use_llm:
@@ -86,7 +93,7 @@ def run_split(name: str, train: pd.DataFrame, test: pd.DataFrame, use_llm: bool,
     # Hybrid: best ML model on validation, threshold tuned on validation
     best = max(val_f1, key=val_f1.get)
     model, m_lab, m_conf = fitted[best]
-    v_lab, v_conf = model.predict_with_conf(val_df)
+    v_lab, v_conf = val_pred[best]
     thr = pick_threshold(v_conf, np.array(v_lab) == val_df.category.to_numpy())
     hits = rules.match(test)
     h_lab, src = combine(hits, m_lab, m_conf, llm_lab, thr)
@@ -192,7 +199,13 @@ def main(use_llm: bool = True, out: Path = Path("reports"), personas: int = 6) -
     llm = LLMCategoriser() if use_llm else None
     results = [
         run_split("random", *split_random(df), use_llm, llm),
-        run_split("unseen_merchant", *split_unseen_merchants(df), use_llm, llm),
+        run_split(
+            "unseen_merchant",
+            *split_unseen_merchants(df),
+            use_llm,
+            llm,
+            val_split=lambda d: split_unseen_merchants(d, frac=0.2, seed=1),
+        ),
     ]
     write_reports(results, out)
     return results
