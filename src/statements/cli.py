@@ -63,6 +63,22 @@ def parse(
 
 
 @app.command()
+def evaluate(
+    llm: bool = typer.Option(True, help="Include the local LLM (needs Ollama running)"),
+    out: Path = typer.Option(Path("reports"), help="Report folder"),
+    personas: int = typer.Option(6, help="Synthetic people (12 months each)"),
+) -> None:
+    """Compare rules, TF-IDF, embeddings, LLM and hybrid on held-out data."""
+    from statements.categorise.evaluate import main
+
+    for r in main(use_llm=llm, out=out, personas=personas):
+        typer.echo(f"\n{r['split']}: train {r['n_train']}, test {r['n_test']}")
+        for name, m in r["models"].items():
+            typer.echo(f"  {name:14s} acc {m['accuracy']:.3f}  macro-F1 {m['macro_f1']:.3f}")
+    typer.echo(f"\nReports in {out}/")
+
+
+@app.command()
 def version() -> None:
     """Print the package version."""
     from statements import __version__
