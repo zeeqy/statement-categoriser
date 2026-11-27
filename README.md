@@ -4,7 +4,7 @@
 
 ![Streamlit demo](docs/demo.jpg)
 
-Live demo: _coming soon (Streamlit Community Cloud)_ · All data in this repo is synthetic.
+**Live demo:** [my-statement-categoriser.streamlit.app](https://my-statement-categoriser.streamlit.app) (LLM step off on the hosted demo) · All data in this repo is synthetic.
 
 ## Problem
 
