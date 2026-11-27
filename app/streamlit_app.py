@@ -51,6 +51,14 @@ st.caption(
     "and an LLM only for rows the model is unsure about. **All data here is synthetic.**"
 )
 
+if model().llm is None:
+    st.info(
+        "**LLM step is off here.** The hosted demo has no Ollama, so rows the TF-IDF model is "
+        "unsure about keep the model's best guess instead of going to the LLM. On new merchants "
+        "that scores 0.887 macro-F1, against 0.926 for the full hybrid with the LLM. Run it "
+        "locally with Ollama and `LLM_BACKEND=ollama` for the full hybrid."
+    )
+
 tab_demo, tab_results = st.tabs(["Try it", "Model comparison"])
 
 with tab_demo:

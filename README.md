@@ -79,6 +79,8 @@ Call the API:
 curl -X POST http://localhost:8000/categorise -H "Content-Type: application/json" -d '{\"transactions\":[{\"description\":\"GRAB* FOOD KL\",\"amount\":23.5,\"direction\":\"DR\"}]}'
 ```
 
+**Deploy (Streamlit Community Cloud):** repo `zeeqy/statement-categoriser`, branch `main`, main file `app/streamlit_app.py`, Python 3.12, no secrets. Cloud installs `app/requirements.txt` (next to the entrypoint, so it wins over the root `uv.lock`), which holds only the demo's packages.
+
 The LLM step is **off by default**. To turn it on for free: install [Ollama](https://ollama.com), run `ollama pull qwen2.5:3b`, then set `$env:LLM_BACKEND="ollama"`. Claude is supported (`uv sync --extra claude`, `LLM_BACKEND=anthropic`, `ANTHROPIC_API_KEY`) but costs money. See `.env.example`.
 
 ## Limitations
@@ -86,5 +88,5 @@ The LLM step is **off by default**. To turn it on for free: install [Ollama](htt
 - **Synthetic data is too regular.** TF-IDF hitting 100% says more about the generator than the model. The real test is hand-labelled rows from real statements, which stay local.
 - **The rules have a head start.** I wrote both the rules and the generator, so even though the rules skip some names on purpose, rules accuracy is probably optimistic.
 - **The Maybank layout is built from general knowledge** and has not been checked against many real statements yet. Only Maybank is supported; scanned PDFs are detected but OCR isn't implemented.
-- **The local LLM is slow on CPU** (~0.14 s per row warm, ~2 min cold start), which is why it only sees the unsure rows. The hosted demo runs without it.
+- **The local LLM is slow on CPU** (~0.14 s per row warm, ~2 min cold start), which is why it only sees the unsure rows. The hosted demo has no Ollama, so it runs rules + TF-IDF only and says so on the page: 0.887 macro-F1 on new merchants instead of 0.926 (`uv run statements evaluate --no-llm`).
 - The Claude cost is an estimate; no paid calls were made.
