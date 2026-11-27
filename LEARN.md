@@ -50,7 +50,7 @@ It reads a Malaysian bank statement PDF (Maybank layout), pulls out each transac
 - **Synthetic data.** "All numbers are on synthetic data, which is too regular; the TF-IDF 100% proves it. I'd trust the gaps between methods more than the absolute numbers."
 - **Rules have a head start.** "I wrote the rules and the generator, so the rules probably look better than they would on real statements, even though I left some names out on purpose."
 - **One bank, untested on many real PDFs.** "The Maybank layout is based on what I know of their statements, and I still need to confirm it on my own real statements locally. The balance check would catch most layout mistakes."
-- **Small local LLM.** "A 3B model on CPU is slow and only 62% accurate alone. A hosted model would be better, and I estimated its cost rather than paying for it."
+- **Small local LLM.** "A 3B model on CPU is slow and only 62% accurate alone. A hosted model would be better, and I estimated its cost rather than paying for it. The public demo has no LLM at all, so it shows rules + TF-IDF: 0.887 macro-F1 on new shops instead of 0.926, and the page says so."
 - **No OCR yet.** "Scanned statements are detected but not supported."
 
 ## 6. Resume bullets
